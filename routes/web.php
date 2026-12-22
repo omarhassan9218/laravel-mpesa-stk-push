@@ -9,6 +9,8 @@ Route::inertia('/', 'mpesa-pay')->name('home');
 
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::inertia('dashboard', 'dashboard')->name('dashboard');
+    Route::get('/payments-transactions', [MpesaController::class, 'transactions'])->name('payments.transactions');
+    Route::post('/payments-transactions/{transaction}/recheck', [MpesaController::class, 'recheckTransaction'])->name('payments.recheck');
 });
 
 Route::post('/mpesa/stk-push', [
