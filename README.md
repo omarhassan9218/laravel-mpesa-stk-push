@@ -23,13 +23,13 @@ The application provides a responsive customer checkout, persistent payment reco
 
 - Server-side payment transaction listing
 - Search by:
-  - Internal reference
-  - M-Pesa receipt number
-  - Checkout Request ID
-  - Merchant Request ID
-  - Mobile number
-  - Transaction ID
-  - User ID
+    - Internal reference
+    - M-Pesa receipt number
+    - Checkout Request ID
+    - Merchant Request ID
+    - Mobile number
+    - Transaction ID
+    - User ID
 - Status filtering
 - Pagination with configurable page sizes
 - Desktop table and mobile card layouts
@@ -288,20 +288,20 @@ When using ngrok’s free browser warning, it can be bypassed by adding the `ngr
 
 ### Public routes
 
-| Method | URL | Purpose |
-|---|---|---|
-| `POST` | `/mpesa/stk-push` | Initiate an STK Push |
-| `GET` | `/mpesa/status/{id}` | Poll transaction status |
-| `POST` | `/mpesa/callback` | Receive Daraja callbacks |
+| Method | URL                  | Purpose                  |
+| ------ | -------------------- | ------------------------ |
+| `POST` | `/mpesa/stk-push`    | Initiate an STK Push     |
+| `GET`  | `/mpesa/status/{id}` | Poll transaction status  |
+| `POST` | `/mpesa/callback`    | Receive Daraja callbacks |
 
 The callback endpoint must remain public because Safaricom does not send application authentication credentials.
 
 ### Authenticated routes
 
-| Method | URL | Purpose |
-|---|---|---|
-| `GET` | `/dashboard` | Application dashboard |
-| `GET` | `/payments-transactions` | Review payment transactions |
+| Method | URL                                            | Purpose                           |
+| ------ | ---------------------------------------------- | --------------------------------- |
+| `GET`  | `/dashboard`                                   | Application dashboard             |
+| `GET`  | `/payments-transactions`                       | Review payment transactions       |
 | `POST` | `/payments-transactions/{transaction}/recheck` | Recheck Daraja transaction status |
 
 ## Payment lifecycle
@@ -453,6 +453,16 @@ composer dev
 - Use database locks and unique constraints for reconciliation.
 - Restrict transaction administration to authorized users.
 - Avoid trusting callback-reported success without verification.
+
+## Custom M-Pesa Integration Support
+
+Need this M-Pesa integration implemented or customized for your application?
+
+**Developer:** Omar Hassan  
+**Role:** Software Developer  
+**Email:** [hassanomar9218@gmail.com](mailto:hassanomar9218@gmail.com)
+
+Available for Daraja API integrations, Laravel payment modules, PostgreSQL payment reconciliation, React/Inertia dashboards, callback processing, and deployment support.
 
 ## License
 
