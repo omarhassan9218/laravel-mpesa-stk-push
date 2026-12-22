@@ -4,6 +4,8 @@ A complete M-Pesa payment integration built with Laravel, React, Inertia.js, Tai
 
 The application provides a responsive customer checkout, persistent payment records, server-initiated STK Push requests, callback reconciliation, status polling, and an authenticated transactions dashboard for reviewing and rechecking payments.
 
+![M-Pesa STK Push Payment Module Screenshot](public/images/screenshots/img.png)
+
 ## Features
 
 ### Customer payment experience
