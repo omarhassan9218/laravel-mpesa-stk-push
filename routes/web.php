@@ -13,7 +13,12 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
 Route::post('/mpesa/stk-push', [
     MpesaController::class,
-    'stkPush'
+    'stkPush',
+])->middleware('throttle:10,1');
+
+Route::get('/mpesa/status/{id}', [
+    MpesaController::class,
+    'status',
 ]);
 
 Route::post('/mpesa/callback', [

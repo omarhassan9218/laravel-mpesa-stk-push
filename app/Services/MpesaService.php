@@ -33,6 +33,27 @@ class MpesaService
         });
     }
 
+    public function queryTransaction(string $checkoutRequestId): array
+    {
+        $shortcode = config('services.mpesa.shortcode');
+        $passkey = config('services.mpesa.passkey');
+        $timestamp = now('Africa/Nairobi')->format('YmdHis');
+
+        $password = base64_encode($shortcode . $passkey . $timestamp);
+
+        return Http::withOptions([
+            'verify' => config('services.mpesa.ca_bundle'),
+        ])->withToken($this->getAccessToken())
+            ->post($this->baseUrl . '/mpesa/stkpushquery/v1/query', [
+                'BusinessShortCode' => $shortcode,
+                'Password' => $password,
+                'Timestamp' => $timestamp,
+                'CheckoutRequestID' => $checkoutRequestId,
+            ])
+            ->throw()
+            ->json();
+    }
+
     public function stkPush(
         string $phone,
         int $amount,
